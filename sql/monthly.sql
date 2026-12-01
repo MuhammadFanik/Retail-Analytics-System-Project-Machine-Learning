@@ -1,0 +1,2 @@
+WITH totals AS (SELECT order_id,SUM(price) AS amount FROM items GROUP BY order_id), monthly AS (SELECT DATE_FORMAT(o.order_purchase_timestamp,'%Y-%m') AS month, COUNT(*) AS orders,SUM(t.amount) AS revenue FROM orders o JOIN totals t ON t.order_id=o.order_id WHERE o.order_status='delivered' AND o.order_purchase_timestamp < :cutoff AND o.order_delivered_customer_date < :cutoff GROUP BY 1)
+SELECT *,LAG(revenue) OVER(ORDER BY month) AS previous_revenue FROM monthly ORDER BY month;

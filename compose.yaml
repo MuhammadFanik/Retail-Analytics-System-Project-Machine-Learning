@@ -1,0 +1,12 @@
+services:
+  mysql:
+    image: mysql:8.4
+    ports: ['127.0.0.1:3306:3306']
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: retail
+      MYSQL_USER: retail
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD}
+    volumes: [retail_db:/var/lib/mysql]
+volumes:
+  retail_db:

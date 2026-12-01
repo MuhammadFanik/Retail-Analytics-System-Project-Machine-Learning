@@ -1,0 +1,2 @@
+-- Observed milestones, not web conversion. Enforce nested stages.
+SELECT COUNT(*) AS purchased, SUM(CASE WHEN order_approved_at < :cutoff THEN 1 ELSE 0 END) AS approved,SUM(CASE WHEN order_approved_at < :cutoff AND order_delivered_carrier_date < :cutoff THEN 1 ELSE 0 END) AS shipped,SUM(CASE WHEN order_approved_at < :cutoff AND order_delivered_carrier_date < :cutoff AND order_delivered_customer_date < :cutoff THEN 1 ELSE 0 END) AS delivered FROM orders WHERE order_purchase_timestamp < :cutoff;

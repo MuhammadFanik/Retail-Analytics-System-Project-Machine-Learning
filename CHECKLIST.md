@@ -1,0 +1,10 @@
+- [x] Core SQL and Python implementation
+- [x] Four fixture tests passed
+- [x] Dashboard export and setup guides
+- [ ] Download Olist and verify license
+- [ ] Run MySQL ingestion and SQL queries
+- [ ] Run experiments; review actual metrics and coverage
+- [ ] Open dashboard and capture actual screenshots
+- [ ] Verify derived data publishing rights
+- [ ] Publish repository and Pages; verify incognito link
+- [ ] Update resume and LinkedIn with verified results

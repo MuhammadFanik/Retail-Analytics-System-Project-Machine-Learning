@@ -1,0 +1,10 @@
+.venv/
+.idea/
+.env
+__pycache__/
+.pytest_cache/
+data/raw/*.csv
+artifacts/*.pkl
+
+artifacts/*
+!artifacts/.gitkeep

@@ -1,0 +1,1 @@
+SELECT p.payment_type,COUNT(*) AS transactions,SUM(p.payment_value) AS payment_value FROM payments p JOIN orders o ON o.order_id=p.order_id WHERE o.order_purchase_timestamp < :cutoff AND o.order_delivered_customer_date < :cutoff GROUP BY p.payment_type;
